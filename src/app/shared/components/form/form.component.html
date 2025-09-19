@@ -1,0 +1,92 @@
+<mat-card class="mat-card m-3">
+  <mat-card-title>
+    {{ Iseditmode ? "Update Income/Expense" : "Add Income/Expense" }}
+  </mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="Addfrom" (ngSubmit)="onAddIncome()">
+      <mat-form-field>
+        <mat-label>Amount</mat-label>
+        <input type="number" matInput formControlName="amount" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Date</mat-label>
+        <input type="date" matInput formControlName="date" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>category</mat-label>
+        <mat-select formControlName="category">
+          <mat-option [value]="cat" *ngFor="let cat of ['Income', 'Expense']">
+            {{ cat }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <mat-select formControlName="description">
+          <mat-option
+            [value]="des"
+            *ngFor="
+              let des of [
+                'Salary Credit',
+                'Groceries',
+                'Rent',
+                'Load Payment',
+                'Friend/Family',
+                'Shopping',
+                'fund-Transfer'
+              ]
+            "
+          >
+            {{ des }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Image URL</mat-label>
+        <input
+          matInput
+          placeholder="Paste image URL"
+          formControlName="image"
+          (input)="onUrlChange()"
+        />
+
+        <button mat-icon-button matSuffix type="button" (click)="openPreview()">
+          <mat-icon>visibility</mat-icon>
+        </button>
+
+        <button mat-icon-button matSuffix type="button" (click)="removeImage()">
+          <mat-icon color="warn">delete</mat-icon>
+        </button>
+      </mat-form-field>
+      <!-- 👁 Visibility icon (preview)
+      <button
+        mat-icon-button
+        *ngIf="previewUrl"
+        matSuffix
+        type="button"
+        (click)="openPreview()"
+      >
+        <mat-icon>visibility</mat-icon>
+      </button>
+
+       ❌ Delete/clear icon 
+        mat-icon-button
+        *ngIf="previewUrl"
+        matSuffix
+        type="button"
+        (click)="removeImage()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button> -->
+
+      <div class="col-12">
+        <button mat-raised-button color="accent">
+          {{ Iseditmode ? "Update Income/Expense" : "Add Income/Expense" }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

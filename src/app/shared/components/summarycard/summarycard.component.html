@@ -1,0 +1,27 @@
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <H4>Totel Income</H4>
+        <h1>{{ totalIncome | currency : "INR" }} Cr</h1>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <H4>Totel Expense</H4>
+        <h1>{{ totalexpense | currency : "INR" }} Cr</h1>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <H4>Totel Balance</H4>
+        <!-- <mat-icon>visibility</mat-icon> -->
+        <h1>{{ totalamount | currency : "INR" }} Cr</h1>
+      </div>
+    </div>
+  </div>
+</div>
